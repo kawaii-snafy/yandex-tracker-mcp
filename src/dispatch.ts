@@ -151,8 +151,10 @@ const TOOL_ARG = z
   .min(1)
   .describe("Endpoint name from the catalogue, e.g. `tracker_get_issue`.");
 
+// Explicit JSON types keep hosts from degrading an empty value schema to string,
+// which would make numeric and boolean endpoint arguments impossible to send.
 const ARGS_ARG = z
-  .record(z.string(), z.unknown())
+  .record(z.string(), z.json())
   .optional()
   .describe(
     'Arguments for the endpoint, spelled exactly as the catalogue and the schema from tracker_api name them — camelCase, e.g. `{"issueId": "QUEUE-1"}`. Omit for an endpoint that takes none.',
